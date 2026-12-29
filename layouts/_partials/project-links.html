@@ -1,0 +1,13 @@
+{{- $github := strings.TrimSpace (printf "%v" (or .Params.github "")) -}}
+{{- $youtube := strings.TrimSpace (printf "%v" (or .Params.youtube "")) -}}
+{{- $ytid := partial "youtube-id.html" $youtube -}}
+{{- if or $github $ytid -}}
+<div class="project-links">
+  {{- with $github }}
+  <a class="btn btn-github" href="{{ . }}" rel="noopener noreferrer">GitHub</a>
+  {{- end }}
+  {{- with $ytid }}
+  <a class="btn btn-youtube" href="https://www.youtube.com/watch?v={{ . }}" rel="noopener noreferrer">YouTube</a>
+  {{- end }}
+</div>
+{{- end -}}

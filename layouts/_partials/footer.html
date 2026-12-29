@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="wrap-wide footer-inner">
+    <p>© {{ now.Year }} {{ site.Params.name }} · {{ site.Params.author }}</p>
+    <p>
+      <a href="{{ site.Params.canonicalURL }}">thebitstream.me</a>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <a href="{{ "posts/index.xml" | relURL }}">RSS</a>
+    </p>
+  </div>
+</footer>

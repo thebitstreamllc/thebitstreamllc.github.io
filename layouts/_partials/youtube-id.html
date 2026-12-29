@@ -1,0 +1,13 @@
+{{- $raw := strings.TrimSpace (printf "%v" .) -}}
+{{- $id := "" -}}
+{{- if $raw -}}
+  {{- if findRE `^[A-Za-z0-9_-]{11}$` $raw -}}
+    {{- $id = $raw -}}
+  {{- else -}}
+    {{- $matches := findRESubmatch `(?:(?:www\.|m\.)?youtube(?:-nocookie)?\.com/(?:watch\?(?:[^#\s]*&)?v=|embed/|shorts/|live/|v/)|youtu\.be/)([A-Za-z0-9_-]{11})` $raw -}}
+    {{- if $matches -}}
+      {{- $id = index (index $matches 0) 1 -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $id -}}

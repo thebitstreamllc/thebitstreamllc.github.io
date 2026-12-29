@@ -1,0 +1,29 @@
+<article class="project-card">
+  {{ with .Params.image }}
+    <a class="project-card-image" href="{{ $.RelPermalink }}">
+      <img src="{{ . | relURL }}" alt="">
+    </a>
+  {{ end }}
+  <div class="project-card-body">
+    <h2 class="project-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="note-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+    </p>
+    {{ with .Params.tags }}
+      <ul class="tag-list">
+        {{ range . }}
+          <li>{{ . }}</li>
+        {{ end }}
+      </ul>
+    {{ end }}
+    {{ with .RawSummary }}
+      <p class="project-card-summary">{{ . }}</p>
+    {{ else }}
+      {{ with .Summary }}
+        <p class="project-card-summary">{{ . }}</p>
+      {{ end }}
+    {{ end }}
+    {{ partial "project-links.html" . }}
+    <p class="project-card-more"><a href="{{ .RelPermalink }}">Read more</a></p>
+  </div>
+</article>

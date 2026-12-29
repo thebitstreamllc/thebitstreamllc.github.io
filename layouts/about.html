@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <article class="post wrap-narrow">
+    <header class="post-header">
+      <h1>About / Work with me</h1>
+      {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+    </header>
+    <div class="prose">
+      {{ .Content }}
+    </div>
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact / Inquiry</h2>
+      <p>For project inquiries, email <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+    </section>
+  </article>
+{{ end }}

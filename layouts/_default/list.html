@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <section class="page-head wrap-narrow">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </section>
+  <section class="projects wrap-wide">
+    {{ if .Pages }}
+      <div class="card-grid">
+        {{ range .Pages.ByDate.Reverse }}
+          {{ partial "project-card.html" . }}
+        {{ end }}
+      </div>
+    {{ else }}
+      <p class="lede wrap-narrow">No published projects yet.</p>
+    {{ end }}
+  </section>
+{{ end }}

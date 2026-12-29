@@ -1,0 +1,40 @@
+{{ define "main" }}
+  <article class="post wrap-narrow">
+    <header class="post-header">
+      <h1>{{ .Title }}</h1>
+      <p class="note-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      </p>
+      {{ with .Params.tags }}
+        <ul class="tag-list">
+          {{ range . }}
+            <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      {{ end }}
+      {{ partial "project-links.html" . }}
+      {{ with .RawSummary }}
+        <p class="lede">{{ . }}</p>
+      {{ else }}
+        {{ with .Summary }}<p class="lede">{{ . }}</p>{{ end }}
+      {{ end }}
+    </header>
+    {{ $ytid := partial "youtube-id.html" (or .Params.youtube "") }}
+    {{ with $ytid }}
+      <div class="video-embed">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/{{ . }}"
+          title="YouTube video: {{ $.Title }}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy"></iframe>
+      </div>
+    {{ end }}
+    {{ with .Content }}
+      <div class="prose">
+        {{ . }}
+      </div>
+    {{ end }}
+  </article>
+{{ end }}

@@ -1,0 +1,25 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Params.name }}{{ else }}{{ printf "%s | %s" .Title site.Params.name }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .RawSummary }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+{{ $canonicalBase := strings.TrimRight "/" site.BaseURL }}
+<link rel="canonical" href="{{ printf "%s%s" $canonicalBase .RelPermalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preload" href="{{ "fonts/jost/jost-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+{{ with site.GetPage "/posts" }}
+  {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Params.name }} projects">
+  {{ end }}
+{{ end }}
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("theme");
+      var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.remove("light", "dark");
+      document.documentElement.classList.add(theme);
+    } catch (e) {}
+  })();
+</script>
