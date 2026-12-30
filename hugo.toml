@@ -9,7 +9,7 @@ disableKinds = ["taxonomy", "term"]
   author = "Joey Reed"
   canonicalURL = "https://thebitstream.me"
   description = "The Bitstream by Joey Reed: sensor processing, digital communication systems, FPGA design, and host software."
-  email = "joey@thebitstream.me"
+  email = "joey@thebitstreamllc.com"
   intro = [
     "I'm a PhD mathematician turned electrical design engineer, specializing in sensor processing and digital communication systems.",
     "The work runs end to end: system architecture, DSP and digital communications, FPGA and RTL design in Vivado, verification, register interfaces, and host or embedded software.",
