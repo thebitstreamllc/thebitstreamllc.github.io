@@ -2,7 +2,7 @@
 
 Hugo site for **The Bitstream**, by Joey Reed. Live at [https://thebitstreamllc.github.io/](https://thebitstreamllc.github.io/).
 
-The layout is a small custom Hugo site: no theme dependency, self-hosted Jost fonts, and short project cards on the home page.
+The layout is a small custom Hugo site: no theme dependency, self-hosted Geist Mono fonts, and short project cards on the home page.
 
 ## Local development
 

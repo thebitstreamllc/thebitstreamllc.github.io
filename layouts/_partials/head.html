@@ -5,7 +5,7 @@
 {{ $canonicalBase := strings.TrimRight "/" site.BaseURL }}
 <link rel="canonical" href="{{ printf "%s%s" $canonicalBase .RelPermalink }}">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-<link rel="preload" href="{{ "fonts/jost/jost-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/geist-mono/geist-mono-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
 {{ with site.GetPage "/posts" }}
   {{ with .OutputFormats.Get "rss" }}
